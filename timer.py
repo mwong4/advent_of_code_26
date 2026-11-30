@@ -8,7 +8,7 @@ from statistics import variance
 CODE_FOLDER_PATH = "./Code"
 PARTICIPANT_NAMES = ["Connor", "Steven", "Max"]
 DAYS = 12
-ROUNDS = 5
+ROUNDS = 10
 
 def get_input(day):
     if len(sys.argv) < 2:
