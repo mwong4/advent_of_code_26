@@ -3,7 +3,7 @@ import sys
 
 CODE_FOLDER_PATH = "./Code"
 PARTICIPANT_NAMES = ["Connor", "Steven", "Max"]
-DAYS = 31
+DAYS = 12
 
 ## Get confirmation first
 print("WARNING, THIS WILL CLEAR ALL PREVIOUSLY WRITTEN CODE. DO YOU WANT TO CONTINUE?")
