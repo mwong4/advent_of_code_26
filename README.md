@@ -16,4 +16,34 @@ Type 'y' to confirm: y
 
 ## To Test
 
-The test framework is currently not implemented yet
+There is no way to test the accuracy of the script except to run it directly and
+check the output on Advent of Code. All code is assumed to be accurate.
+
+To test the speed of a script, use the following command.
+
+```CLI
+$ py timer.py <day> [<name>]
+```
+
+Where `<day>` is an integer between 1 and 12 and the optional parameter `<name>` is a substring
+of the name of the person you want to test. Note that this is case sensitive.
+
+#### Examples:
+
+The following tests all participants code for day 4.
+
+```CLI
+$ py timer.py 4
+```
+
+The following tests Bob's code for day 2.
+
+```CLI
+$ py timer.py 2 Bob
+```
+
+The following will test Bob's code for day 2 but will also test Cornelia's code for day 2.
+
+```CLI
+$py timer.py 2 o
+```
