@@ -1,4 +1,4 @@
-import os
+from sys import stdin
 
 def find_max(hash):
     index = 0
@@ -10,7 +10,7 @@ def find_max(hash):
     return index
 
 hash = [0] * 1000 # none of the inputs are longer than 3 digits
-for line in open(os.path.join(os.path.dirname(__file__), '..', '_inputs', 'input.txt')):
+for line in stdin:
     hash[int(line.strip())] += 1
 
 acc = 1

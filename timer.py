@@ -9,6 +9,7 @@ CODE_FOLDER_PATH = "./Code"
 PARTICIPANT_NAMES = ["Connor", "Steven", "Max"]
 DAYS = 12
 ROUNDS = 10
+WINDOWS = os.name == "nt"
 
 def get_input(day, participant):
     if len(sys.argv) < 2:
@@ -27,23 +28,33 @@ def get_input(day, participant):
     if len(sys.argv) == 3:
         participant[0] = sys.argv[2]
 
+def windows(string):
+    if WINDOWS:
+        return string.replace("/", "\\")
+    return string
 
 def run_day(day, name):
-    def get_time(file_path):
+    def write_code(file_path):
         with open(file_path, 'r') as file:
             file_content = file.read()
         code = """import time
 start = time.time()
 {}
-print(time.time() - start)""".format(file_content).replace("__file__", "'" + file_path + "'")
-        f = StringIO()
-        with redirect_stdout(f):
-            exec(code)
-        return float(f.getvalue().splitlines()[-1])
+print(time.time() - start)""".format(file_content)
+        with open("tmp.py", 'w') as file:
+            file.write(code)
+    def get_time(input_path):
+        os.system("py tmp.py < " + input_path + " > output.txt")
+        f = float(open("output.txt").readlines()[-1])
+        os.remove("output.txt")
+        return f
+    def delete_code():
+        os.remove("tmp.py")
     print("=" * 50)
     print("-" * 50)
     print("=" * 50)
     print("Testing part 1")
+    input_path = windows("\"{}/Day {:n}/_inputs/input.txt\"".format(CODE_FOLDER_PATH, day))
     for participant in PARTICIPANT_NAMES:
         if name not in participant:
             continue
@@ -51,7 +62,9 @@ print(time.time() - start)""".format(file_content).replace("__file__", "'" + fil
         print(participant)
         print("-" * 5)
         file_path = "{}/Day {:n}/{}/part1.py".format(CODE_FOLDER_PATH, day, participant)
-        outcome = [get_time(file_path) for _ in range(ROUNDS)]
+        write_code(file_path)
+        outcome = [get_time(input_path) for _ in range(ROUNDS)]
+        delete_code()
         print(outcome)
         print(sum(outcome) / ROUNDS)
         print(variance(outcome))
@@ -65,7 +78,9 @@ print(time.time() - start)""".format(file_content).replace("__file__", "'" + fil
         print(participant)
         print("-" * 5)
         file_path = "{}/Day {:n}/{}/part2.py".format(CODE_FOLDER_PATH, day, participant)
-        outcome = [get_time(file_path) for _ in range(ROUNDS)]
+        write_code(file_path)
+        outcome = [get_time(input_path) for _ in range(ROUNDS)]
+        delete_code()
         print(outcome)
         print(sum(outcome) / ROUNDS)
         print(variance(outcome))
