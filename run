@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+name=""
+if [[ "$2" == "c" || "$2" == "C" ]]; then
+    name="Connor"
+fi
+if [[ "$2" == "s" || "$2" == "S" ]]; then
+    name="Steven"
+fi
+if [[ "$2" == "m" || "$2" == "M" ]]; then
+    name="Max"
+fi
+
+input_file=$4
+if [[ $input_file == "" ]]; then
+    input_file="input.txt"
+fi
+
+py Code/Day\ ${1}/${name}/part${3}.py < Code/Day\ ${1}/_inputs/${input_file}
+
