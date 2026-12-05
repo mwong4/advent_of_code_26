@@ -43,5 +43,6 @@ for line in stdin:
     full_str += line.strip()
 
 # call recur function
-print(find_smallest_partition_recur(0, len(full_str), full_str))
+# print(find_smallest_partition_recur(0, len(full_str), full_str)) //what a waste of time
+print(find_smallest_partition(0, len(full_str), full_str, 1))
 
