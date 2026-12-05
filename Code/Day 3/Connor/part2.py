@@ -1,27 +1,33 @@
 from collections import defaultdict
 from sys import stdin
 
+forest = []
 trees = []
 y = 0
 for line in stdin:
+    line = line.strip()
+    forest.append(line)
     for x, c in enumerate(line):
         if c == '#':
             trees.append((x,y))
     y += 1
-
-mids = defaultdict(list)
-for i in range(len(trees)):
-    for j in range(i+1, len(trees)):
-        if (trees[i][0] + trees[i][1] + trees[j][0] + trees[j][1]) % 2 == 0:
-            mids[((trees[i][0] + trees[j][0]) / 2, (trees[i][1] + trees[j][1]) / 2)].append((trees[i][0]-trees[j][0], trees[i][1] - trees[j][1]))
+width = len(forest[0])
 
 total = 0
-for _, l in mids.items():
-    if len(l) <= 1:
-        continue
-    for a in range(len(l)):
-        for b in range(a+1, len(l)):
-            if abs(l[a][0]) == abs(l[b][1]) and abs(l[a][1]) == abs(l[b][0]):
-                if l[a][0] * l[b][0] == -l[a][1] * l[b][1]:
-                    total += 1
+for i in range(len(trees)):
+    for j in range(i+1, len(trees)):
+        # assumes trees[j][1] >= trees[i][1], which is true by construction
+        if trees[i][1] - trees[j][1] >= trees[j][0] - trees[i][0] \
+            or trees[j][0] - trees[i][0] > trees[j][1] - trees[i][1]:
+            continue
+        if (trees[i][0] + trees[i][1] + trees[j][0] + trees[j][1]) % 2 == 0:
+            p1 = [(trees[i][0]+trees[j][0] + trees[j][1]-trees[i][1])//2, (trees[i][1]+trees[j][1] - trees[j][0]+trees[i][0])//2]
+            p2 = [(trees[i][0]+trees[j][0] - trees[j][1]+trees[i][1])//2, (trees[i][1]+trees[j][1] + trees[j][0]-trees[i][0])//2]
+            if p1[0] < 0 or p1[1] < 0 or p2[0] < 0 or p2[1] < 0:
+                continue
+            if p1[0] >= width or p1[1] >= y or p2[0] >= width or p2[1] >= y:
+                continue
+            if forest[p1[1]][p1[0]] == "#" and forest[p2[1]][p2[0]] == "#":
+                total += 1
+
 print(total)
