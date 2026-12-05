@@ -18,7 +18,7 @@ for line in stdin:
         fail = False
         i = 0
         # Check to see if partition works
-        while(i < left + length - 1 and not fail):
+        while(i < len(line) - 1 and not fail):
             if (line[i] != '?'):
                 key = i % parition_size
 
