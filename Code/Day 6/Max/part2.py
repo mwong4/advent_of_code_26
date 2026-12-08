@@ -35,11 +35,35 @@ def distance_between(start, target_id):
                 visited[neighbor] = True
     return result
 
-distance_to_1 = min(distance_between(2026, 1))
-distance_to_2 = min(distance_between(2026, 2))
-distance_to_3 = min(distance_between(2026, 3))
+distance_to_1 = min(distance_between('2026', '1'))
+distance_to_2 = min(distance_between('2026', '2'))
+distance_to_3 = min(distance_between('2026', '3'))
+
+print(distance_to_1)
+print(distance_to_2)
+print(distance_to_3)
+
+def create_peturbed_set(x, y, distance):
+    result = set()
+    for i in range(-distance, distance + 1):
+        for j in range(-distance, distance + 1):
+            if abs(i) + abs(j) == distance:
+                result.add((x + i, y + j))
+    return result
 
 # Overlap is the middle
-overlap = (corner_0 & corner_1 & corner_2 & corner_3).pop()
+peturbed_set_1 = create_peturbed_set(47, 30, distance_to_1)
+peturbed_set_2 = create_peturbed_set(29, 59, distance_to_2)
+peturbed_set_3 = create_peturbed_set(56, 35, distance_to_3)
+
+overlap = (peturbed_set_1 & peturbed_set_2 & peturbed_set_3)
 
 print(overlap)
+
+# candidates = []
+# for i in range(length):
+#     for j in range(length):
+#         if abs(i - 47) + abs(j - 30) == distance_to_1 and abs(i - 29) + abs(j - 59) == distance_to_2 and abs(i - 56) + abs(j - 35) == distance_to_3:
+#             candidates.append((i, j))
+
+# print(candidates)
