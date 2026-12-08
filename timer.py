@@ -38,9 +38,9 @@ def run_day(day, name):
         with open(file_path, 'r') as file:
             file_content = file.read()
         code = """import time
-start = time.time()
+_start = time.time()
 {}
-print(time.time() - start)""".format(file_content)
+print(time.time() - _start)""".format(file_content)
         with open("tmp.py", 'w') as file:
             file.write(code)
     def get_time(input_path):
