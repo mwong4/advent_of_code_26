@@ -14,7 +14,6 @@ width = len(rooms['T'])
 
 dir_chars = ['^', 'v', '<', '>']
 directions = {'^':[0, -1], 'v':[0, 1], '<':[-1, 0], '>':[1, 0]}
-opposite_dir = {'^':'v', 'v':'^', '<':'>', '>':'<'}
 entrance_func = {'^':lambda x: (x, width-1), 'v':lambda x: (x, 0), '<': lambda x: (width-1, x), '>':lambda x: (0, x)}
 
 class Room:
@@ -111,9 +110,9 @@ for name, layout in raw_rooms.items():
             i += 1
     base[name] = Room(new_dict, name)
 
-
+# do the recursion
 prev_level = base
-for i in range(9):
+for _ in range(8 + 1): # it's 9 for some reason and not 8
     next_level = {}
     for name, layout in rooms.items():
         r = Room(defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: -1)))), name)
